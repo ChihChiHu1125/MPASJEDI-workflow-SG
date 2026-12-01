@@ -400,6 +400,14 @@ foreach instrument ($observers)
     endif ## "$instrument" == "$i"
   end
 
+  # hofx: VarBC (predictors written to obsout) only for instruments that have a
+  # hofx/bias stub; the others keep the plain (base filters) stubs
+  if ( "$ArgAppType" == hofx && $allowsBiasCorrection == True ) then
+    if ( ! -f ${ConfigDir}/jedi/ObsPlugs/hofx/bias/${instrument}.yaml ) then
+      set allowsBiasCorrection = False
+    endif
+  endif
+
   # declare subdirectories for YAML stubs, which depends on whether bias correction is applied
   set AppYamlDirs = (base filters)
   if ($biasCorrection == True && $allowsBiasCorrection == True) then
