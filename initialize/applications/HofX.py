@@ -77,8 +77,11 @@ class HofX(Component):
     'nObsIndent': [2, int],
 
     ## biasCorrection
-    # whether to use bias correction coefficients from VarBC
-    # OPTIONS: False (not enabled yet)
+    # whether to add the VarBC "obs bias" block, for the observers that are in
+    # observations.resources.*.instrumentsAllowingBiasCorrection AND have a
+    # config/jedi/ObsPlugs/hofx/bias/<observer>.yaml stub (currently ahi-cld_himawari9);
+    # the predictors are written to obsout as <predictor>Predictor/<variable>
+    # OPTIONS: False, True
     'biasCorrection': [False, bool],
 
     ## tropprsMethod
