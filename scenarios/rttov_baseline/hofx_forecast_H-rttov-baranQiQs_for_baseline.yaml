@@ -7,7 +7,7 @@
 # - obs time window = CyclingWindowHR
 suite: HofX
 experiment:
-  name: "hofx_forecast_H-rttov-baranQiQs_for_baseline"
+  name: "hofx_forecast_H-rttov-baranQiQs_3km_for_baseline"
 build:
   # mpas-bundle build directory; the HofX executable is <mpas bundle>/bin/mpasjedi_hofx3d.x
   mpas bundle: "/home/project/17001770/weather_department/dae/hucc/MPAS_JEDI/build_test_for_rttov_260714/build"
@@ -20,13 +20,13 @@ model:
 hofx:
   states:
     fc:
-      directory: "/scratch/users/industry/nea/hucc/regional_mpasjedi/hucc_fc/ExtendedFC/2024091612/mean"
+      directory: "/scratch/users/industry/nea/hucc/regional_mpasjedi/hucc_fc/ExtendedFC/2024091613_2024092612_Patched"
       prefix: mpasout
   observers: [
     ahi-cld_himawari9
   ]
   # also used by satwind Gaussian Thinning (default 145 km)
-  radianceThinningDistance: 30
+  radianceThinningDistance: 3
   minLat: -9.06518
   maxLat: 11.4725
   minLon: 91.7506
@@ -47,6 +47,6 @@ observations:
   RTTOVIceCloudComponents: [Ice, Snow]
 
 workflow:
-  first cycle point: 20240916T12
-  final cycle point: 20240917T12
+  first cycle point: 20240916T13
+  final cycle point: 20240926T12
   CyclingWindowHR: 1
