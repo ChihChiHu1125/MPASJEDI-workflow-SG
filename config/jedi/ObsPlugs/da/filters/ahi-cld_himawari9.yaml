@@ -43,6 +43,15 @@
     flag all filter variables if any test variable is out of bounds: true
     minvalue: 0.0
     maxvalue: 0.1
+  # ch13 (10.4 um window) sees the surface: reject it over land and coast
+  # (model water fraction < 0.99, same threshold as the emissivityJacobian predictor)
+  - filter: Bounds Check
+    filter variables:
+    - name: brightnessTemperature
+      channels: 13
+    test variables:
+    - name: GeoVaLs/water_area_fraction
+    minvalue: 0.99
   - filter: Background Check
     threshold: 3.0
     <<: *multiIterationFilter
