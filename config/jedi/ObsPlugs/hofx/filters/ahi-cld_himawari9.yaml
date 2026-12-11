@@ -17,10 +17,15 @@
       name: assign error
       _symmetric cld fits 3km: &ahi_himawari9_SymmCldFits-3km
 ## 3 km, bias correction - from Xuewei Zhang for 8-10 channels
+#        x0: [0.5, 0.5, 0.5, 0.5]
+#        x1: [17.00, 22.50, 27.50, 36.0]
+#        err0: [3.00, 3.50, 3.10, 2.56]
+#        err1: [13.40, 16.80, 20.00, 40.5]
+## new estimate from RTTOV baseline (same as da/filters/ahi-cld_himawari9.yaml)
         x0: [0.5, 0.5, 0.5, 0.5]
-        x1: [17.00, 22.50, 27.50, 36.0]
-        err0: [3.00, 3.50, 3.10, 2.56]
-        err1: [13.40, 16.80, 20.00, 40.5]
+        x1: [12.50, 19.50, 26.50, 36.50]
+        err0: [1.90, 2.00, 1.83, 3.80]
+        err1: [13.91, 18.31, 22.31, 38.44]
       error function:
         name: ObsFunction/ObsErrorModelRamp
         channels: *cldahi_himawari9_channels
