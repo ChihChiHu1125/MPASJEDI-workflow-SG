@@ -18,6 +18,7 @@ model:
   innerMesh: R3km-SG
   ensembleMesh: R3km-SG
 hofx:
+  biasCorrection: True
   states:
     fc:
       directory: "/scratch/users/industry/nea/hucc/regional_mpasjedi/hucc_fc/ExtendedFC/2024091613_2024092612_Patched"

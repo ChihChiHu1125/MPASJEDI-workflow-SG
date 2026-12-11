@@ -68,7 +68,8 @@ else if ( "$hpcSystem" == "aspire2a" ) then
   module purge
   module load craype-x86-milan
   module load craype/2.7.15
-  module load libfabric/1.11.0.4.125
+  #module load libfabric/1.11.0.4.125
+  module load libfabric/1.22.0
   module load cray-pals/1.1.6
   module load gcc/11.2.0
   module load cray-mpich/8.1.15
