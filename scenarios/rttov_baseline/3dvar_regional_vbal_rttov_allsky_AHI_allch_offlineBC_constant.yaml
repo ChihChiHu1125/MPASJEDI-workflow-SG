@@ -39,11 +39,12 @@ variational:
   blendingFileFcstLength: 0
   # VarBC for bias-correctable observers (ahi-cld_himawari9), with the prior coefficients
   # taken from offline files at every cycle instead of the previous cycle's analysis.
-  # offLineBCDir has no {{thisValidDate}}/ subdirectories, so PrepJEDI.csh falls back to
-  # observations.initialVARBCcoeff at every cycle, i.e., the same prior file for all cycles
+  # offLineBCDir is the same directory as observations.initialVARBCcoeff and has no
+  # {{thisValidDate}}/ subdirectories, so PrepJEDI.csh reads initialVARBCcoeff at every cycle,
+  # i.e., the same prior file for all cycles
   biasCorrection: True
   useOffLineBC: True
-  offLineBCDir: /home/project/17001770/weather_department/dae/hucc/VarBC_stats/initial_satbias_files
+  offLineBCDir: /home/project/17001770/weather_department/dae/hucc/diag_tools/offline_bias_estimate/rttov_baseline_caH16_constant_onlyclear
   radianceThinningDistance: 30
   minLat: -9.06518
   maxLat: 11.4725
