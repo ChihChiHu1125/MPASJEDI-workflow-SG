@@ -53,6 +53,10 @@ variational:
   GNSSROHeightTop: 40000.0
   GNSSROHeightBottom: 2500.0
   observers: [
+    aircraft,
+    gnssrorefncep,
+    satwind,
+    sondes,
     ahi-cld_himawari9,
   ]
   covariance:
